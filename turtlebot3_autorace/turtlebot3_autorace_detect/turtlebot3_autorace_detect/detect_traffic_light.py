@@ -29,7 +29,7 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import CompressedImage
 from sensor_msgs.msg import Image
-
+from std_msgs.msg import UInt8
 
 class DetectTrafficLight(Node):
 
@@ -123,6 +123,9 @@ class DetectTrafficLight(Node):
             'green.lightness_l').get_parameter_value().integer_value
         self.lightness_green_h = self.get_parameter(
             'green.lightness_h').get_parameter_value().integer_value
+
+        self.pub_traffic_light_state = self.create_publisher(
+            UInt8, '/detect/traffic_light', 1)
 
         self.is_calibration_mode = self.get_parameter(
             'is_calibration_mode').get_parameter_value().bool_value
@@ -269,6 +272,7 @@ class DetectTrafficLight(Node):
         if detect_red:
             cv2.putText(self.cv_image, 'RED', (self.point_x, self.point_y),
                         cv2.FONT_HERSHEY_DUPLEX, 0.5, (0, 0, 255))
+            self.pub_traffic_light_state.publish(UInt8(data=1))
 
         cv_image_mask_yellow = self.mask_yellow_traffic_light()
         cv_image_mask_yellow = cv2.GaussianBlur(cv_image_mask_yellow, (5, 5), 0)
@@ -276,6 +280,7 @@ class DetectTrafficLight(Node):
         if detect_yellow:
             cv2.putText(self.cv_image, 'YELLOW', (self.point_x, self.point_y),
                         cv2.FONT_HERSHEY_DUPLEX, 0.5, (0, 255, 255))
+            self.pub_traffic_light_state.publish(UInt8(data=2))
 
         cv_image_mask_green = self.mask_green_traffic_light()
         cv_image_mask_green = cv2.GaussianBlur(cv_image_mask_green, (5, 5), 0)
@@ -283,6 +288,7 @@ class DetectTrafficLight(Node):
         if detect_green:
             cv2.putText(self.cv_image, 'GREEN', (self.point_x, self.point_y),
                         cv2.FONT_HERSHEY_DUPLEX, 0.5, (0, 255, 0))
+            self.pub_traffic_light_state.publish(UInt8(data=3))
 
         if self.pub_image_type == 'compressed':
             self.pub_image_traffic_light.publish(
@@ -362,9 +368,9 @@ class DetectTrafficLight(Node):
         params.maxThreshold = 255
         params.filterByArea = True
         params.minArea = 50
-        params.maxArea = 600
+        params.maxArea = 5000
         params.filterByCircularity = True
-        params.minCircularity = 0.5
+        params.minCircularity = 0.3
         params.filterByConvexity = True
         params.minConvexity = 0.7
 
@@ -374,7 +380,7 @@ class DetectTrafficLight(Node):
         height, width = mask.shape[:2]
         roi_x_start = width // 2
         roi_x_end = width
-        roi_y_start = height // 3
+        roi_y_start = height // 6
         roi_y_end = 2 * height // 3
 
         for i in range(len(keypts)):
@@ -383,9 +389,7 @@ class DetectTrafficLight(Node):
             if roi_x_start < self.point_x < roi_x_end and roi_y_start < self.point_y < roi_y_end:
                 detect_result = True
                 self.get_logger().info(f'{color} light detected')
-            else:
-                detect_result = False
-
+                break
         return detect_result
 
 

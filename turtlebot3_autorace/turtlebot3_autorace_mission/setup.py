@@ -39,6 +39,7 @@ setup(
             'avoid_construction = turtlebot3_autorace_mission.avoid_construction:main',
             'control_lane = turtlebot3_autorace_mission.control_lane:main',
             'mission_tunnel = turtlebot3_autorace_mission.mission_tunnel:main',
+            'core_controller = turtlebot3_autorace_mission.core_controller:main',
         ],
     },
 )

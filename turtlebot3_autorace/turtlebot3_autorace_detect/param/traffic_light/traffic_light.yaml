@@ -3,13 +3,13 @@
   ros__parameters:
         red:
           hue_l: 0
-          hue_h: 24
+          hue_h: 25
           saturation_l: 200
           saturation_h: 255
           lightness_l: 200
           lightness_h: 255
         yellow:
-          hue_l: 19
+          hue_l: 25
           hue_h: 33
           saturation_l: 237
           saturation_h: 255
