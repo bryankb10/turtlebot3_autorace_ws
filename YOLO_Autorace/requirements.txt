@@ -1,0 +1,15 @@
+# YOLO training toolkit for the AutoRace robot — install on the MacBook (M2).
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# `ultralytics` is the only thing you strictly need: installing it pulls in
+# PyTorch (with Apple MPS / GPU support), OpenCV, numpy, PyYAML, matplotlib, etc.
+# We pin a floor version so the YOLOv8/YOLO11 API in our scripts is guaranteed.
+ultralytics>=8.3
+
+# (opencv + numpy + pyyaml come in via ultralytics, but we list them so
+#  audit_dataset.py is self-documenting about what it imports.)
+opencv-python>=4.8
+numpy>=1.24
+PyYAML>=6.0

@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 10
+names: ['construction', 'free_roam', 'green_traffic', 'left_turn', 'parking', 'red_traffic', 'right_turn', 'stop', 't_junction', 'yellow_traffic']
+
+roboflow:
+  workspace: bryans-workspace-ouzzq
+  project: autorace-pa9u1
+  version: dataset
+  license: Private
+  url: https://app.roboflow.com/bryans-workspace-ouzzq/autorace-pa9u1/dataset

@@ -1,0 +1,26 @@
+# --- ROS 2 / colcon build artifacts ---
+build/
+install/
+log/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- macOS ---
+.DS_Store
+
+# --- ML weights & big, re-generatable assets (defense-in-depth) ---
+# Ignore all torch weights by default...
+*.pt
+# ...but keep a final trained model committed under any models/ folder.
+!**/models/best.pt
+
+# Datasets, training outputs, audits, archives — re-downloadable / re-generated.
+datasets/
+runs/
+audit_out/
+*.zip
