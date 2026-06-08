@@ -1,0 +1,5 @@
+# Offline CV toolkit — runs on the MacBook, NO ROS / NO Gazebo needed.
+# Install with:  pip install -r requirements.txt
+opencv-python>=4.8
+numpy>=1.24
+PyYAML>=6.0

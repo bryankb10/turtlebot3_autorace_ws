@@ -1,0 +1,23 @@
+# params.example.yaml — TEMPLATE. Copy to params.yaml, then OVERWRITE the values
+# using bev_calibrate.py and hsv_tuner.py on your real saved frames.
+#
+# This same structure is what your friend loads in the ROS node on WSL, so the
+# values you tune here transfer 1:1 to the live robot.
+
+bev:
+  # 4 source points on the road IN THE RAW CAMERA IMAGE, order: TL, TR, BR, BL.
+  # PLACEHOLDER — replace with bev_calibrate.py output.
+  src_points: [[0, 0], [100, 0], [100, 100], [0, 100]]
+  dst_size: [300, 300]      # bird's-eye output size [width, height] in px
+  lane_width_px: 150        # approx distance between the two lane lines in the BEV
+
+# OpenCV HSV convention: H 0-179, S 0-255, V 0-255.
+# Each color is a LIST of [h_lo, s_lo, v_lo, h_hi, s_hi, v_hi] ranges.
+lane_hsv:
+  yellow: [[20, 80, 80, 35, 255, 255]]      # left lane line
+  white:  [[0, 0, 200, 179, 40, 255]]        # right lane line (low saturation, high value)
+
+traffic_light_hsv:
+  red:    [[0, 120, 120, 10, 255, 255], [160, 120, 120, 179, 255, 255]]  # red needs TWO bands (hue wraps)
+  yellow: [[20, 120, 120, 35, 255, 255]]
+  green:  [[40, 80, 80, 90, 255, 255]]

@@ -1,0 +1,8 @@
+# generated debug output
+out/
+# python
+__pycache__/
+*.pyc
+.venv/
+# keep params.yaml tracked (it's the tuned output you SHARE with your friend)
+# keep frames/*.png tracked (that's the Mac<->WSL handoff)
